@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vdmnet"
+dynamic = ["version"]
+description = "3D-VDMNet: voxel displacement map prediction for single phase-encoding diffusion MRI distortion correction (research software)"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+authors = [
+    { name = "Sedigheh Dargahi" },
+    { name = "Christian Desrosiers" },
+    { name = "Sylvain Bouix" },
+]
+keywords = ["diffusion MRI", "susceptibility distortion", "deep learning", "b0", "EDDY"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+# Exact versions of the environment in which the historical results were reproduced.
+dependencies = [
+    "torch==2.5.1",
+    "numpy==1.26.4",
+    "nibabel==5.2.1",
+    "click==8.1.7",
+    "platformdirs==3.10.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+# Dependencies of the preserved research scripts (training, evaluation, ablations, figures);
+# not needed for inference. Versions of the historical environment where known.
+research = [
+    "monai==1.5.1",
+    "torchmetrics==1.6.0",
+    "tensorboard==2.18.0",
+    "h5py==3.12.1",
+    "scipy==1.14.0",
+    "pandas==2.2.3",
+    "scikit-learn==1.5.1",
+    "scikit-image==0.24.0",
+    "matplotlib==3.9.1.post1",
+    "imgaug==0.4.0",
+    "opencv-python",
+    "statsmodels>=0.14,<0.15",
+    "tqdm==4.67.1",
+    "Pillow",
+]
+
+[project.scripts]
+vdmnet = "vdmnet.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Neuro-iX/3D-VDMNet"
+
+[tool.hatch.version]
+path = "src/vdmnet/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vdmnet"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/vdmnet", "tests", "README.md", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

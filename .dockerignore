@@ -1,0 +1,10 @@
+# Only the files needed to build the image are sent to Docker.
+*
+!pyproject.toml
+!README.md
+!src/
+!tests/
+!containers/
+**/__pycache__
+**/*.pyc
+**/.pytest_cache

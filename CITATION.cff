@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: If you use 3D-VDMNet in your research, please cite this software and the associated paper.
+type: software
+title: 3D-VDMNet
+version: 1.0.0
+date-released: '2026-12-22'
+license: Apache-2.0
+repository-code: https://github.com/Neuro-iX/3D-VDMNet
+abstract: 3D-VDMNet estimates a voxel displacement map for susceptibility distortion correction in diffusion
+  MRI using a single phase-encoding b0 image and a T1-weighted anatomical image. The software uses the
+  predicted map to warp the input b0 and applies Jacobian intensity correction to produce the corrected
+  b0 image.
+keywords:
+- 3D-VDMNet
+- diffusion MRI
+- susceptibility distortion correction
+- echo-planar imaging
+- single phase encoding
+- voxel displacement map
+- deep learning
+- 3D U-Net
+- neuroimaging
+authors:
+- given-names: Sedigheh
+  family-names: Dargahi
+  affiliation: Department of Software and IT Engineering, École de technologie supérieure (ÉTS), Montréal,
+    QC, Canada
+  orcid: https://orcid.org/0009-0008-5493-9482
+- given-names: Christian
+  family-names: Desrosiers
+  affiliation: Department of Software and IT Engineering, École de technologie supérieure (ÉTS), Montréal,
+    QC, Canada
+- given-names: Sylvain
+  family-names: Bouix
+  affiliation: Department of Software and IT Engineering, École de technologie supérieure (ÉTS), Montréal,
+    QC, Canada
+references:
+- type: data
+  title: '3D-VDMNet 1.0.0: pretrained model, configuration files and dataset splits'
+  version: 1.0.0
+  doi: 10.5281/zenodo.25541573
+  url: https://doi.org/10.5281/zenodo.25541573
+  license: CC-BY-4.0
+  authors:
+    - given-names: Sedigheh
+      family-names: Dargahi
+      affiliation: Department of Software and IT Engineering, École de technologie supérieure (ÉTS), Montréal,
+        QC, Canada
+      orcid: https://orcid.org/0009-0008-5493-9482
+    - given-names: Christian
+      family-names: Desrosiers
+      affiliation: Department of Software and IT Engineering, École de technologie supérieure (ÉTS), Montréal,
+        QC, Canada
+    - given-names: Sylvain
+      family-names: Bouix
+      affiliation: Department of Software and IT Engineering, École de technologie supérieure (ÉTS), Montréal,
+        QC, Canada

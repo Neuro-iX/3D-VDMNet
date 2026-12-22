@@ -1,0 +1,4 @@
+# Test dependencies, installed only in the test image.
+pytest==8.3.4
+iniconfig==2.0.0
+pluggy==1.5.0
